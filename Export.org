@@ -1,4 +1,11 @@
-* A note about IDs
+This page documents the possible =mill= export formats.
+
+* Introduction
+Here we briefly describe general aspects of all export formats (except
+the WNDB output, which should be exactly as Princeton WordNet
+specifies it).
+
+** IDs
 
 In many WordNets the primary ID for synsets is the synset offset (see
 [[https://wordnet.princeton.edu/documentation/wndb5wn][PWN documentation]]). The synset offset is often the called synset
@@ -16,6 +23,22 @@ correspondence to sense keys since we have created a separate
 lexicographer file for adjective satellites. The context is usually
 clear on whether an ID refers to a wordsense or a synset; if not we
 will explicitly indicate which one we mean.
+
+
+** Relations
+Synset and wordsense relations and their properties are specified by
+the configuration file =relations.tsv=.
+
+
+** Frames
+Synset and wordsense frames are specified by the configuration file
+=frames.tsv=.
+
+
+** Lexicographer file names
+Lexicographer file names are specified by the configuration file
+=lexnames.tsv=. In export formats usually exclude the PoS part from
+the name and include it separately on its own.
 
 
 * JSON
@@ -77,8 +100,7 @@ on the JSON output from =mill=.
 - example :: points to a synset example
 - frame :: points to a synset frame (verb synsets only)
 - <relation> :: points to another synset which relates to this one by
-                <relation> (relation is one of the synset relations
-                specified by the configuration file =relations.tsv=)
+                <relation>
 
 
 *** WordSense
@@ -87,9 +109,7 @@ on the JSON output from =mill=.
                  allowed)
 - senseKey :: points to the wordsense sense key
 - <relation> :: points to another wordsense which relates to this one
-                by <relation> (relation is one of the wordsense
-                relations specified by the configuration file
-                =relations.tsv=)
+                by <relation>
 - frame :: points to a wordsense frame (verb wordsenses only)
 
 
