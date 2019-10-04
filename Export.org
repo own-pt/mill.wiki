@@ -1,0 +1,98 @@
+* A note about IDs
+
+In many WordNets the primary ID for synsets is the synset offset (see
+[[https://wordnet.princeton.edu/documentation/wndb5wn][PWN documentation]]). The synset offset is often the called synset
+ID. This is a very unstable ID, since almost any change on the source
+files will change several synset offsets in the WNDB output. A stable
+ID that's very often used in the case of wordsenses (and can thus be
+used as a non-unique ID for synsets) are sense keys (see [[https://wordnet.princeton.edu/documentation/senseidx5wn][PWN
+documentation]]).
+
+In =mill='s export options (except the WNDB format) we use a version
+of sense keys: together, the lexicographer file name, the lexical form
+and the lexical id form a unique ID for each wordsense, and a
+non-unique ID to a synset. This ID scheme is in one-to-one
+correspondence to sense keys since we have created a separate
+lexicographer file for adjective satellites. The context is usually
+clear on whether an ID refers to a wordsense or a synset; if not we
+will explicitly indicate which one we mean.
+
+
+* JSON
+=mill='s outputs JSON in JSON-lines format, one synset per line.
+
+** How-to
+: mill export --help
+
+
+** Specification
+A synset is an object with the following keys:
+
+- id :: an array of four elements: POS (string), lexicographer file
+        name (string), lexical form (string), and lexical id
+        (integer). This same ID array is used for synsets and
+        wordsenses. (array of four elements)
+- position :: a two element array where the first element is the
+              beginning position of the synset in the source file, and
+              the second element is the end position. (array of two
+              integers)
+- definition :: the synset's definition (string)
+- examples :: the synset's examples (array of strings)
+- wordsenses :: the synset's wordsenses (array of objects; see below
+                for specification)
+- relations :: the synset's relations (array of objects; see below for
+               specification)
+- frames :: the synset's frames (array of integers)
+
+A wordsense is an object with the following keys:
+- lexicalForm :: the wordsense lexical form (string)
+- lexicalId :: the wordsense lexical id (string)
+- frames :: the wordsense's frames (array of integers)
+- pointers :: the wordsense's relations (array of objects; see below
+              for specification)
+- senseKey :: the wordsense's sense key (string)
+
+Both synset relations and wordsense relations/pointers are encoded as
+objects with the following keys:
+- name :: the name of the relation (string)
+- id :: the array of four elements specified above
+
+
+* RDF
+The RDF produced by =mill= (actually, temporarily by a Python script
+from =mill='s JSON output) is contains basically three kinds of
+objects: synsets, wordsenses, and literals (strings and numbers).
+
+** How-to
+Run
+: python wn2text.py json-to-rdf --help
+on the JSON output from =mill=.
+
+** Specification
+*** Synset
+- lexicographerFile :: points to a synset's lexicographer file name
+- containsWordSense :: points to a synset wordsense
+- definition :: points to a synset's definition (= gloss minus
+                examples)
+- example :: points to a synset example
+- frame :: points to a synset frame (verb synsets only)
+- <relation> :: points to another synset which relates to this one by
+                <relation> (relation is one of the synset relations
+                specified by the configuration file =relations.tsv=)
+
+
+*** WordSense
+- lexicalForm :: points to the wordsense lexical form (spaces are
+                 substituted by underscores; capital letters are
+                 allowed)
+- senseKey :: points to the wordsense sense key
+- <relation> :: points to another wordsense which relates to this one
+                by <relation> (relation is one of the wordsense
+                relations specified by the configuration file
+                =relations.tsv=)
+- frame :: points to a wordsense frame (verb wordsenses only)
+
+
+* WNDB
+See the [[https://wordnet.princeton.edu/documentation/wndb5wn][official Princeton WordNet documentation]]. Any deviation from
+it is considered a bug.
