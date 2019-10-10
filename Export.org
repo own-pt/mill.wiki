@@ -87,9 +87,14 @@ from =mill='s JSON output) is contains basically three kinds of
 objects: synsets, wordsenses, and literals (strings and numbers).
 
 ** How-to
+- Install Python 3
+- (optional) Create and enter a [[https://docs.python.org/3/tutorial/venv.html][virtual environment]]
+- Install the libraries in the =requirements.txt= file:
+  : pip install -r requirements.txt
+
 Run
-: python wn2text.py json-to-rdf --help
-on the JSON output from =mill=.
+: python json2rdf.py --help
+for further instructions.
 
 ** Specification
 *** Synset

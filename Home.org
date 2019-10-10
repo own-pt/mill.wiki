@@ -1,1 +1,11 @@
 Welcome to the =mill= wiki!
+
+=mill= aims to fulfill the same role that [[https://wordnet.princeton.edu/documentation/grind1wn][grind]] performed for
+Princeton WordNet. (It's been named =mill= because it's a synonym of
+=grind= and is also a prefix of [[https://en.wikipedia.org/wiki/George_Armitage_Miller][Miller]].) This means that =mill=
+validates lexicographer files written in human-readable format (see
+[[Syntax]]), and exports them to machine-readable formats (see [[Export]]).
+
+One departure from the Princeton WordNet model is that =mill= allows
+links between different WordNets, effectively allowing the development
+of multilingual WordNets.

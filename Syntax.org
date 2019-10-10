@@ -1,6 +1,6 @@
 A =mill= lexicographer file has more or less the same components of a
 Princeton WordNet lexicographer file (which [[https://wordnet.princeton.edu/documentation/wninput5wn][see]]), but with nicer
-syntax. 
+syntax.
 
 Here is an EBNF grammar:
 #+BEGIN_EXAMPLE
@@ -48,8 +48,17 @@ where:
         deemed necessary.
 
 A relation between two WordNet objects is only valid if it is in
-accordance with its specification in the configuration file (see the
-Configuration page).
+accordance with its specification in the configuration file (see
+[[Configuration]]).
+
+Note that order matters for =mill='s lexicographer files. (This is not
+encoded by the illustrative grammar above). We require:
+- synsets in a lexicographer file
+- wordsenses in a synset
+- relations in a synset/wordsense
+to be lexicographically sorted. =mill= will warn you when anything is
+unsorted and show you how to fix it. Editor support for doing this
+automatically is planned.
 
 Note that this specification is informal; the authoritative source can
 be seen at =mill='s Parser module (if you read Haskell), or can
@@ -62,6 +71,8 @@ Here is an example synset:
   w: computing_device
   w: computing_machine
   d: a machine for performing calculations automatically
+  e: When unprocessed data is sent to the computer with the help of input devices,
+     the data is processed and sent to output devices.
   dt: adj.all:compatible 2
   dt: throughput
   dt: noun.cognition:alpha_test

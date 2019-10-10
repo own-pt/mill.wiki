@@ -1,0 +1,15 @@
+=mill= configuration is specified by a few files in TSV format.
+
+- lexnames.tsv :: specifies the files which are part of WordNet and
+                  their numerical identifiers.
+- wns.tsv :: specifies any number of WordNets by giving each a name
+             and a relative directory where its lexicographer files
+             are found
+- relations.tsv :: specifies which WordNet relations exist (this
+                   includes its names in the text file and in the
+                   export formats), what are their subjects and
+                   objects (e.g., the antonym relation is valid betwee
+                   wordsenses of any PoS tag)
+- frames.tsv :: specifies the frames' identifiers and their templates
+                (see [[https://wordnet.princeton.edu/documentation/wninput5wn][PWN documentation]])
+

@@ -1,0 +1,6 @@
+* Installation
+1. Clone this repository.
+2. [[https://docs.haskellstack.org/en/stable/README/][install stack]]
+3. run
+   : stack install
+   in this repository.
