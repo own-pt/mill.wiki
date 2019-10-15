@@ -3,7 +3,7 @@
 There is an Emacs mode for editing =mill= lexicographer files.
 
 ** Features
-See https://github.com/own-pt/mill/issues/15
+See [[https://github.com/own-pt/mill/issues/15]]
 
 ** Installation
 
