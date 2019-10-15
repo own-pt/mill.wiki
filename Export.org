@@ -81,6 +81,15 @@ objects with the following keys:
 - id :: the array of four elements specified above
 
 
+** jq script
+
+A collection of useful [[https://stedolan.github.io/jq/][jq]] sripts:
+
+- create table of lexical forms and their possible senses in TSV
+  format:
+  : jq -sr 'map(.wordsenses|map([.lexicalForm, .senseKey]))|add|group_by(.[0])|map([(.[0]|.[0])] + map(.[1]))|.[]|@tsv' wn.json > sense.index
+
+
 * RDF
 The RDF produced by =mill= (actually, temporarily by a Python script
 from =mill='s JSON output) is contains basically three kinds of
