@@ -123,6 +123,7 @@ for further instructions.
 - lexicalForm :: points to the wordsense lexical form (spaces are
                  substituted by underscores; capital letters are
                  allowed)
+- lexicalId :: points to the wordsense lexical id
 - senseKey :: points to the wordsense sense key
 - <relation> :: points to another wordsense which relates to this one
                 by <relation>
