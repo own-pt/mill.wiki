@@ -3,11 +3,14 @@
 There is an Emacs mode for editing =mill= lexicographer files.
 
 ** Features
+- On-the-fly error checking :: performs syntactic and (limited)
+     semantic validation whenever you save the file; hover the mouse
+     over highlighted areas to see error messages
+
 See [[https://github.com/own-pt/mill/issues/15]]
 
 
 ** Installation
-
 - Install [[https://www.gnu.org/software/emacs/][Emacs]] (tested on Emacs >=26)
   - If you are an Emacs beginner we recommend following the Emacs
     tutorial (available on the Emacs startup)
@@ -24,3 +27,4 @@ See [[https://github.com/own-pt/mill/issues/15]]
 	:mode "/\\(noun\\|verb\\|adv\\|adj\\|adjs\\)\\."
 	:load-path "PATH-TO-CLONED-REPOSITORY/elisp/")
     #+END_SRC
+

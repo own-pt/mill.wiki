@@ -53,7 +53,6 @@ accordance with its specification in the configuration file (see
 
 Note that order matters for =mill='s lexicographer files. (This is not
 encoded by the illustrative grammar above). We require:
-- synsets in a lexicographer file
 - wordsenses in a synset
 - relations in a synset/wordsense
 to be lexicographically sorted. =mill= will warn you when anything is
