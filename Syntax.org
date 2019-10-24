@@ -5,12 +5,14 @@ syntax.
 Here is an EBNF grammar:
 #+BEGIN_EXAMPLE
   <lexfile> ::= <synset>+
-  <synset> ::= <wordsense>+ "\n"
+  <synset> ::= (<comment> "\n")*
+               (<wordsense> "\n")+
 	       <definition> "\n"
-	       <example>* "\n"
+	       (<example> "\n")*
 	       <frames> "\n"
-	       <relation>* "\n"
+	       (<relation> "\n")*
 	       "\n"+
+  <comment> ::= "#" LINE
   <wordsense> ::= "w:" <lexical_form> <lexical_id>?
 		  <wordsense-frames>? <syntactic-marker>?
 		  <word-relation>*
@@ -29,6 +31,8 @@ Here is an EBNF grammar:
 where:
 - TOKEN :: is a sequence of characters stopping at the first
            whitespace character
+- LINE  :: is a sequence of tokens stopping at the first newline
+           character
 - TEXT :: is any indented sequence of tokens
 - INTEGER :: a decimal integer
 - ID :: a WordNet identifier is composed of a WordNet name (e.g., a
@@ -59,6 +63,12 @@ to be lexicographically sorted. =mill= will warn you when anything is
 unsorted and show you how to fix it. Editor support for doing this
 automatically is planned.
 
+Note that comments are only allowed at the beginning of lines
+preceding the start of synset. This is so one can serialize reliably
+to the text format, allowing one to programmatically alter the WordNet
+in one of its export (machine-readable) formats and then convert it
+back to the (human-readable) text format.
+
 Note that this specification is informal; the authoritative source can
 be seen at =mill='s Parser module (if you read Haskell), or can
 ascertained by trial and error -- write file, export it, check output.
@@ -66,6 +76,7 @@ ascertained by trial and error -- write file, export it, check output.
 Here is an example synset:
 
 #+BEGIN_EXAMPLE
+  # this is comment
   w: computer drf verb.cognition:compute drf verb.creation:computerise drf verb.possession:computerise 1
   w: computing_device
   w: computing_machine
