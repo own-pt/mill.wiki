@@ -66,6 +66,8 @@ A synset is an object with the following keys:
 - relations :: the synset's relations (array of objects; see below for
                specification)
 - frames :: the synset's frames (array of integers)
+- comments :: the synset's comment lines (stripped of comment
+              character)
 
 A wordsense is an object with the following keys:
 - lexicalForm :: the wordsense lexical form (string)
@@ -117,6 +119,9 @@ for further instructions.
 - frame :: points to a synset frame (verb synsets only)
 - <relation> :: points to another synset which relates to this one by
                 <relation>
+- comment :: synset comment text
+- sourceBegin :: beginning position of synset in source file
+- sourceEnd :: ending position of synset in source file
 
 
 *** WordSense
