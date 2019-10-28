@@ -1,5 +1,18 @@
 This page documents the possible =mill= export formats.
 
+#+BEGIN_EXAMPLE
+ TEXT -------hs-mill-----> JSON
+   ^ \                       |
+   |  \                      |
+   |   ---hs-mill-> WNDB     |
+   |                         |
+ py-mill                   py-mill
+    \                       /
+     \                     /
+      \------- RDF <------/
+#+END_EXAMPLE
+
+
 * Introduction
 Here we briefly describe general aspects of all export formats (except
 the WNDB output, which should be exactly as Princeton WordNet
@@ -103,11 +116,12 @@ objects: synsets, wordsenses, and literals (strings and numbers).
 - Install Python 3
 - (optional) Create and enter a [[https://docs.python.org/3/tutorial/venv.html][virtual environment]]
 - Install the libraries in the =requirements.txt= file:
-  : pip install -r requirements.txt
+  : pip install -r python/requirements.txt
 
 Run
-: python json2rdf.py --help
+: python python/mill.py --help
 for further instructions.
+
 
 ** Specification
 *** Synset
@@ -138,3 +152,10 @@ for further instructions.
 * WNDB
 See the [[https://wordnet.princeton.edu/documentation/wndb5wn][official Princeton WordNet documentation]]. Any deviation from
 it is considered a bug.
+
+* TEXT
+You can export mill RDF files back to text using =python/mill.py=.
+
+Run
+: python python/mill.py --help
+for further instructions.
