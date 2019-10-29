@@ -86,6 +86,8 @@ A wordsense is an object with the following keys:
 - lexicalForm :: the wordsense lexical form (string)
 - lexicalId :: the wordsense lexical id (string)
 - frames :: the wordsense's frames (array of integers)
+- syntacticMarker :: the wordsense's syntactic marker (adjectival
+     position)
 - pointers :: the wordsense's relations (array of objects; see below
               for specification)
 - senseKey :: the wordsense's sense key (string)
@@ -152,6 +154,7 @@ for further instructions.
 * WNDB
 See the [[https://wordnet.princeton.edu/documentation/wndb5wn][official Princeton WordNet documentation]]. Any deviation from
 it is considered a bug.
+
 
 * TEXT
 You can export mill RDF files back to text using =python/mill.py=.
