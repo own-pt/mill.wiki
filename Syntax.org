@@ -13,7 +13,7 @@ Here is an EBNF grammar:
 	       (<relation> "\n")*
 	       "\n"+
   <comment> ::= "#" LINE
-  <wordsense> ::= "w:" <lexical_form> <lexical_id>?
+  <wordsense> ::= "w:" <lexical_form>(<lexical_id>?)
 		  <wordsense-frames>? <syntactic-marker>?
 		  <word-relation>*
   <definition> ::= "d:" TEXT
@@ -21,7 +21,7 @@ Here is an EBNF grammar:
   <frames> ::= "fs:" INTEGER+
   <relation> ::= <relation-name> ":" ID
   <lexical_form> ::= TOKEN
-  <lexical_id> ::= INTEGER
+  <lexical_id> ::= "[" INTEGER "]"
   <wordsense-frames> ::= "fs" INTEGER+
   <syntactic-marker> ::= "marker" TOKEN
   <word-relation> ::= <relation-name> ID
@@ -77,19 +77,19 @@ Here is an example synset:
 
 #+BEGIN_EXAMPLE
   # this is comment
-  w: computer drf verb.cognition:compute drf verb.creation:computerise drf verb.possession:computerise 1
+  w: computer drf verb.cognition:compute drf verb.creation:computerise drf verb.possession:computerise[1]
   w: computing_device
   w: computing_machine
   d: a machine for performing calculations automatically
   e: When unprocessed data is sent to the computer with the help of input devices,
      the data is processed and sent to output devices.
-  dt: adj.all:compatible 2
+  dt: adj.all:compatible[2]
   dt: throughput
   dt: noun.cognition:alpha_test
-  hp: platform 3
+  hp: platform[3]
   hyper: Turing_machine
   hyper: noun.communication:internet_site
   hypo: machine
-  mp: monitor 2
+  mp: monitor[2]
   mt: noun.cognition:computer_science
 #+END_EXAMPLE

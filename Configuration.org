@@ -2,9 +2,10 @@
 
 - lexnames.tsv :: specifies the files which are part of WordNet and
                   their numerical identifiers.
-- wns.tsv :: specifies any number of WordNets by giving each a name
-             and a relative directory where its lexicographer files
-             are found
+- wns.tsv :: specifies any number of WordNets by giving each a name, a
+             relative directory where its lexicographer files are
+             found, and a base IRI for its resources (used in the RDF
+             export)
 - relations.tsv :: specifies which WordNet relations exist (this
                    includes its names in the text file and in the
                    export formats), what are their subjects and

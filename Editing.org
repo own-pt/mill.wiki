@@ -1,0 +1,13 @@
+* Deleting
+We recommend making the deletion of a wordsense/synset in atomic
+steps. First delete the lines corresponding to the
+wordsense/synset. Then save and run the validator to check all (if
+any) relations that have now lost their target. Correct each one of
+them, deciding if they will be deleted too, or just updated.
+
+If you delete a wordsense/synset at the same time you create others,
+you could unintentionally capture a reference to the deleted
+wordsense/synset; by doing atomic edits, you have chance of updating
+any references to the to-be-deleted wordsense/synset before this might
+happen.
+

@@ -1,4 +1,6 @@
-This page documents the possible =mill= export formats.
+This page documents the possible =mill= export formats. We describe
+their /release/ versions, but similar /development/ versions are also
+available.
 
 #+BEGIN_EXAMPLE
  TEXT -------hs-mill-----> JSON
@@ -29,13 +31,20 @@ used as a non-unique ID for synsets) are sense keys (see [[https://wordnet.princ
 documentation]]).
 
 In =mill='s export options (except the WNDB format) we use a version
-of sense keys: together, the lexicographer file name, the lexical form
-and the lexical id form a unique ID for each wordsense, and a
-non-unique ID to a synset. This ID scheme is in one-to-one
-correspondence to sense keys since we have created a separate
-lexicographer file for adjective satellites. The context is usually
-clear on whether an ID refers to a wordsense or a synset; if not we
-will explicitly indicate which one we mean.
+of sense keys: together, the wordnet name (when using multiple
+wordnets), the lexicographer file name, the lexical form and the
+lexical id form a unique ID for each wordsense, and a non-unique ID to
+a synset. This ID scheme is in one-to-one correspondence to sense keys
+since we have created a separate lexicographer file for adjective
+satellites. The context is usually clear on whether an ID refers to a
+wordsense or a synset; if not we will explicitly indicate which one we
+mean.
+
+The mill ‘sense keys’ are even more stable than PWN sense keys. Both
+identification schemes depend on the user not changing or reusing
+lexical ids, but PWN additionally depends on the lexicographers not
+changing the head word of an adjectives cluster — since these are
+included in the sense keys of satellite adjectives.
 
 
 ** Relations
@@ -50,8 +59,8 @@ Synset and wordsense frames are specified by the configuration file
 
 ** Lexicographer file names
 Lexicographer file names are specified by the configuration file
-=lexnames.tsv=. In export formats usually exclude the PoS part from
-the name and include it separately on its own.
+=lexnames.tsv=. Export formats usually exclude the PoS part from the
+name and include it separately on its own.
 
 
 * JSON
