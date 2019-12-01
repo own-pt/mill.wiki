@@ -4,3 +4,5 @@
 3. run
    : stack install
    in this repository.
+
+See [[Editor Support]] if that interests you.
