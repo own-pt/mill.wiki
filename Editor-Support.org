@@ -11,7 +11,7 @@ See [[https://github.com/own-pt/mill/issues/15]]
 
 
 ** Installation
-- Install [[https://www.gnu.org/software/emacs/][Emacs]] (tested on Emacs >=26)
+- Install [[https://www.gnu.org/software/emacs/][Emacs]] (tested on Emacs ≥26)
   - If you are an Emacs beginner we recommend following the Emacs
     tutorial (available on the Emacs startup)
 - Clone this repository
@@ -19,12 +19,12 @@ See [[https://github.com/own-pt/mill/issues/15]]
   - add this to your [[https://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html][Init file]]:
     #+BEGIN_SRC elisp
       (add-to-list 'load-path "PATH-TO-CLONED-REPOSITORY/elisp/")
-      (add-to-list 'auto-mode-alist '("/\\(noun\\|verb\\|adv\\|adj\\|adjs\\)\\." . mill-mode))
+      (add-to-list 'auto-mode-alist '("/\\(noun\\|verb\\|adv\\|adj\\)\\." . mill-mode))
     #+END_SRC
   - if you use [[https://github.com/jwiegley/use-package][use-package]]:
     #+BEGIN_SRC elisp
       (use-package mill-mode
-	:mode "/\\(noun\\|verb\\|adv\\|adj\\|adjs\\)\\."
+	:mode "/\\(noun\\|verb\\|adv\\|adj\\)\\."
 	:load-path "PATH-TO-CLONED-REPOSITORY/elisp/")
     #+END_SRC
 
