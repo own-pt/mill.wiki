@@ -5,9 +5,15 @@ There is an Emacs mode for editing =mill= lexicographer files.
 ** Features
 - On-the-fly error checking :: performs syntactic and (limited)
      semantic validation whenever you save the file; hover the mouse
-     over highlighted areas to see error messages
+     over highlighted areas to see error messages.
 
 See [[https://github.com/own-pt/mill/issues/15]]
+
+- Syntax Highlighting :: highlights syntactical categories; is also
+     useful for detecting unmatched quotes.
+
+- Relations/Frames menu :: displays all available relations/frames
+     with descriptions and inserts them upon selection.
 
 
 ** Installation
