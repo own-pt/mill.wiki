@@ -22,6 +22,9 @@ See [[https://github.com/own-pt/mill/issues/15]]
 - References list :: lists links to the identifier at point. Bound to
      =M-?= by default.
 
+This feature depends on (GNU?) =grep= in your PATH in order to
+work. (If you are on Windows you might have to install it.)
+
 - Identifier completion :: pressing =M-TAB= or =C-M-i= repeatedly at
      an identifier allows the completion of the identifier at point.
 
