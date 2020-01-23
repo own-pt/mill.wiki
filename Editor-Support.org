@@ -13,7 +13,17 @@ See [[https://github.com/own-pt/mill/issues/15]]
      useful for detecting unmatched quotes.
 
 - Relations/Frames menu :: displays all available relations/frames
-     with descriptions and inserts them upon selection.
+     with descriptions and inserts them upon selection. Call with
+     =mill-list-relations= / =mill-list-frames=.
+
+- Go-to-definition :: goes to the definition of the identifier at
+     point. Bound to =M-.= by default.
+
+- References list :: lists links to the identifier at point. Bound to
+     =M-?= by default.
+
+- Identifier completion :: pressing =M-TAB= or =C-M-i= repeatedly at
+     an identifier allows the completion of the identifier at point.
 
 
 ** Installation
