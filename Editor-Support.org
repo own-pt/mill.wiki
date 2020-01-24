@@ -7,8 +7,6 @@ There is an Emacs mode for editing =mill= lexicographer files.
      semantic validation whenever you save the file; hover the mouse
      over highlighted areas to see error messages.
 
-See [[https://github.com/own-pt/mill/issues/15]]
-
 - Syntax Highlighting :: highlights syntactical categories; is also
      useful for detecting unmatched quotes.
 
@@ -20,13 +18,15 @@ See [[https://github.com/own-pt/mill/issues/15]]
      point. Bound to =M-.= by default.
 
 - References list :: lists links to the identifier at point. Bound to
-     =M-?= by default.
-
-This feature depends on (GNU?) =grep= in your PATH in order to
-work. (If you are on Windows you might have to install it.)
+     =M-?= by default. This feature depends on (GNU?) =grep= in your
+     PATH in order to work. (If you are on Windows you might have to
+     install it.)
 
 - Identifier completion :: pressing =M-TAB= or =C-M-i= repeatedly at
      an identifier allows the completion of the identifier at point.
+
+See [[https://github.com/own-pt/mill/issues/15]] for a list of planned
+features and discussion of =mill-mode=.
 
 
 ** Installation
