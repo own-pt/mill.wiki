@@ -11,12 +11,12 @@ example, we only check if synsets are sorted after checking that their
 words are themselves sorted (if they are not, there's not point in
 checking if the synsets are sorted).
 
-=mill= caches the internal structure of the files it validates;
-whenever a new validation is run, the files that were unchanged are
-not read directly, but are read from the cache. The cache is stored in
-a =.cache= directory. The use of caching entails the risk of cache
-invalidation; whenever there is a change in the internal structure the
-cache might become invalid. =mill= reports when errors like these
-occur, but it's good practice to delete the cache whenever the
-software is updated or if there's some unexpected error (if the error
-persists, open an issue, but trying deleting the cache first).
+=mill= caches the files it validates; whenever a new validation is
+run, the files that were unchanged are not read directly from the
+files, but are read from the cache, which speeds up validation. The
+cache is stored in a =.cache= directory. The use of caching entails
+the risk of cache invalidation; whenever there is a change in the
+software the cache might become invalid. =mill= reports when errors
+like these occur, but it's good practice to delete the cache whenever
+the software is updated or if there's some unexpected error (if the
+error persists, open an issue, but trying deleting the cache first).
